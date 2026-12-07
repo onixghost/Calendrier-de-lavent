@@ -64,7 +64,7 @@ footer{position:relative;z-index:1;text-align:center;padding:2rem 1rem 3rem;colo
   <h2>Notre calendrier de l’Avent</h2>
   <p class="sub">Une porte s’ouvre chaque jour. Les cases éclairées sont à toi.</p>
   <div class="grid" id="grid"></div>
-  <button class="btn" id="pv">Aperçu : tout ouvrir</button>
+  <button class="btn" id="pv" hidden>Aperçu : tout ouvrir</button>
 </section>
 
 <section>
@@ -135,6 +135,9 @@ function draw(){
 }
 draw();
 $('pv').onclick=function(){prev=!prev;this.textContent=prev?'Aperçu : revenir à la date réelle':'Aperçu : tout ouvrir';draw();sync()};
+var moi=location.search.indexOf('apercu')>-1;
+try{if(moi)localStorage.setItem('moi','1');moi=moi||localStorage.getItem('moi')=='1'}catch(e){}
+$('pv').hidden=!moi;
 $('mc').onclick=function(){$('md').hidden=true};
 $('md').onclick=function(e){if(e.target===this)this.hidden=true};
 addEventListener('keydown',function(e){if(e.key=='Escape')$('md').hidden=true});
