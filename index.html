@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joyeux Noël, Julia</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff3f0;--bg2:#ffd3da;--ink:#4a0f22;--soft:#8a3b52;--gold:#9a6b00;--line:rgba(154,107,0,.45);--card:rgba(255,255,255,.6);--flake:#ff9fb2;--heart:#e8335a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#16040e;--bg2:#3b0d1f;--ink:#fff4ee;--soft:#e9c9c9;--gold:#f3c969;--line:rgba(243,201,105,.4);--card:rgba(255,255,255,.07);--flake:#ffffff;--heart:#ff5c7a}}
+:root[data-theme="dark"]{--bg1:#16040e;--bg2:#3b0d1f;--ink:#fff4ee;--soft:#e9c9c9;--gold:#f3c969;--line:rgba(243,201,105,.4);--card:rgba(255,255,255,.07);--flake:#ffffff;--heart:#ff5c7a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:500 1.2rem/1.6 'Cormorant Garamond',Georgia,serif;color:var(--ink);background-color:var(--bg1);background-image:radial-gradient(ellipse at 50% -10%,var(--bg2),var(--bg1) 72%);background-attachment:fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+section{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:3.5rem 1.25rem;text-align:center}
+.hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{font:400 clamp(3.4rem,17vw,6.8rem)/.95 'Great Vibes',cursive;background:linear-gradient(180deg,var(--ink) 25%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .15em}
+.sub{color:var(--soft);font-style:italic;margin-top:.6rem}
+.cd{display:flex;gap:.6rem;justify-content:center;margin-top:2rem}
+.cd div{border:1px solid var(--line);border-radius:50% 50% 12px 12px/38% 38% 12px 12px;padding:.9rem .4rem .5rem;min-width:66px;background:var(--card)}
+.cd b{display:block;font-size:1.9rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd small{font-size:.85rem;color:var(--soft)}
+h2{font:400 2.8rem/1.1 'Great Vibes',cursive;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1.6rem 0 1rem}
+.door{aspect-ratio:3/4;border:1px solid var(--line);border-radius:50% 50% 8px 8px/32% 32% 8px 8px;background:linear-gradient(160deg,#8a1536,#4a0a1c);color:#fff4ee;font:700 1.5rem 'Cormorant Garamond',serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.door:nth-child(even){background:linear-gradient(160deg,#17664a,#0b3526)}
+.door:not(.lock){box-shadow:0 0 14px rgba(243,201,105,.55),inset 0 -14px 18px rgba(243,201,105,.25)}
+.door:not(.lock):hover,.door:focus-visible{transform:translateY(-3px)}
+.door.lock{opacity:.5}
+.door.lock::after{content:'🔒';display:block;font-size:.7rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn{font:700 1.05rem 'Cormorant Garamond',serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.55rem 1.3rem;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.letter{margin-top:1.4rem;padding:1.6rem 1.4rem;border:1px solid var(--line);border-radius:6px;background:var(--card);text-align:left;font-style:italic}
+.letter p+p{margin-top:.8rem}
+#gf{font-size:4.2rem;background:none;border:0;cursor:pointer;animation:w 2.2s ease-in-out infinite}
+@keyframes w{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#gf.lock{opacity:.55;animation:none}
+#cp{margin-top:1.2rem;display:grid;gap:.9rem;justify-items:center}
+.code{font:700 clamp(1.3rem,6.5vw,2rem)/1.2 'Cormorant Garamond',serif;letter-spacing:.14em;color:var(--gold);padding:.9rem 1.1rem;border:1px dashed var(--gold);border-radius:10px;background:var(--card);user-select:all;word-break:break-all}
+[hidden]{display:none!important}
+#md{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(10,0,5,.72)}
+#md div{max-width:420px;width:100%;padding:1.8rem 1.4rem;border:1px solid var(--gold);border-radius:50% 50% 14px 14px/14% 14% 14px 14px;background:var(--bg1);text-align:center}
+#mt{font:400 2.2rem 'Great Vibes',cursive;color:var(--gold)}
+#mm{margin:.6rem 0 1.2rem;font-size:1.3rem}
+footer{position:relative;z-index:1;text-align:center;padding:2rem 1rem 3rem;color:var(--soft);font-style:italic}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<section class="hero">
+  <h1>Joyeux Noël,<br>Julia</h1>
+  <p class="sub">Julia, j’ai caché 24 mots doux derrière ces portes. Ils font tout le trajet jusqu’à toi.</p>
+  <div class="cd" id="cd" aria-label="Compte à rebours jusqu’à Noël">
+    <div><b>00</b><small>jours</small></div><div><b>00</b><small>heures</small></div><div><b>00</b><small>minutes</small></div><div><b>00</b><small>secondes</small></div>
+  </div>
+  <p class="sub">avant la nuit de Noël</p>
+</section>
+
+<section>
+  <h2>Notre calendrier de l’Avent</h2>
+  <p class="sub">Une porte s’ouvre chaque jour. Les cases éclairées sont à toi.</p>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="pv">Aperçu : tout ouvrir</button>
+</section>
+
+<section>
+  <h2>Une lettre pour toi</h2>
+  <button class="btn" id="lb">Ouvrir ma lettre</button>
+  <div class="letter" id="lt" hidden>
+    <p>Ma Julia,</p>
+    <p>Cette année, ce que je veux sous le sapin, c’est te retrouver. Merci d’être là chaque jour, d’un message, d’un appel, d’un sourire à l’écran, malgré les kilomètres.</p>
+    <p>Je t’aime aujourd’hui, à Noël, et jusqu’au jour où il n’y aura plus de distance entre nous.</p>
+    <p>Ton amoureux ♥</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ton cadeau</h2>
+  <p class="sub" id="gs">Touche le paquet.</p>
+  <button id="gf" aria-label="Ouvrir le cadeau">🎁</button>
+  <div id="cp" hidden>
+    <p class="sub">Un code. Une porte. Un monde qui n’attend que toi.</p>
+    <p class="code" id="cc">&nbsp;</p>
+    <button class="btn" id="cb" hidden>Copier le code</button>
+    <p class="sub" id="cx" hidden>Tu sais où le glisser.</p>
+  </div>
+</section>
+
+<footer>Fait avec ♥ rien que pour toi, Julia</footer>
+
+<div id="md" hidden role="dialog" aria-modal="true"><div><p id="mt"></p><p id="mm"></p><button class="btn" id="mc">Fermer</button></div></div>
+
+<script>
+var M=['Premier matin de décembre : tu es déjà mon plus beau cadeau.','J’aime ton rire : il traverse les kilomètres et me réchauffe quand même.','Les kilomètres entre nous ne pèsent rien face à ce que je ressens pour toi.','Ton sourire à l’écran allume plus de lumière que tout un sapin.','Je n’ai besoin d’aucune étoile : je t’ai, toi.','Où que tu sois ce soir, regarde le ciel : c’est le même que le mien.','Chaque appel avec toi ressemble à une veille de Noël.','Ta voix, c’est mon chauffage préféré quand il fait froid.','Merci d’être la plus douce des surprises de ma vie.','Mon vœu de cette année : réduire la distance entre nous.','Tu mets de la magie dans les choses les plus simples.','Chocolat chaud, un film lancé en même temps, ta voix dans mon oreille : la soirée parfaite.','Je pourrais me perdre dans tes yeux, et j’adore ça.','Tu es mon étoile, celle qui me ramène à la maison.','Chaque flocon qui tombe chez moi, je lui demande d’aller te dire que je t’aime.','J’ai déjà hâte de voir ta tête quand tu déballeras ton cadeau, en visio.','Voir ton prénom s’afficher sur mon écran, c’est mon plus beau cadeau du jour.','Tu es la raison pour laquelle je crois encore à la magie.','Un baiser pour chaque bougie allumée, et il y en a beaucoup.','Notre histoire est mon plus beau conte d’hiver.','Plus que quelques jours, et tu me manques déjà un peu plus.','Avec toi, chaque jour est une fête.','Demain, c’est la veille : prépare-toi à être gâtée.','Joyeux réveillon, mon amour. Ce soir, mon seul souhait, c’est d’être près de toi.'];
+var $=function(i){return document.getElementById(i)};
+/* Neige de flocons et de cœurs */
+var cv=$('snow'),x=cv.getContext('2d'),W,H,fl=[],ps=[],cF,cH,fr=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:-12,s:7+Math.random()*13,v:.4+Math.random()*.9,d:Math.random()*6,h:Math.random()<.2}}
+rs();addEventListener('resize',rs);
+for(var i=0;i<(rm?25:75);i++)fl.push(mk(true));
+function loop(){
+  if(fr++%60==0){var cs=getComputedStyle(document.documentElement);cF=cs.getPropertyValue('--flake');cH=cs.getPropertyValue('--heart')}
+  x.clearRect(0,0,W,H);
+  fl.forEach(function(p){p.y+=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.5;if(p.y>H+12)Object.assign(p,mk(false));x.font=p.s+'px serif';x.fillStyle=p.h?cH:cF;x.fillText(p.h?'♥':'❄',p.x,p.y)});
+  ps=ps.filter(function(p){return p.l>0});
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l--;x.globalAlpha=Math.min(1,p.l/30);x.font=p.s+'px serif';x.fillStyle=cH;x.fillText('♥',p.x,p.y)});
+  x.globalAlpha=1;requestAnimationFrame(loop)
+}
+loop();
+/* Compte à rebours */
+function tick(){
+  var n=new Date(),t=new Date(n.getFullYear(),11,25);if(n>t)t=new Date(n.getFullYear()+1,11,25);
+  var s=Math.floor((t-n)/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  document.querySelectorAll('#cd b').forEach(function(e,i){e.textContent=String(v[i]).padStart(2,'0')})
+}
+tick();setInterval(tick,1000);
+/* Calendrier */
+var d0=new Date(),open=d0.getMonth()==11?d0.getDate():0,prev=false,g=$('grid');
+function show(i,ok){
+  $('mt').textContent=ok?'Jour '+(i+1):'Pas encore, mon cœur';
+  $('mm').textContent=ok?M[i]:'Cette porte s’ouvrira le '+(i+1)+' décembre. Un peu de patience…';
+  $('md').hidden=false;$('mc').focus()
+}
+function draw(){
+  g.innerHTML='';
+  M.forEach(function(m,i){
+    var ok=prev||i+1<=open,b=document.createElement('button');
+    b.className='door'+(ok?'':' lock');b.textContent=i+1;b.setAttribute('aria-label','Porte '+(i+1));
+    b.onclick=function(){show(i,ok)};g.appendChild(b)
+  })
+}
+draw();
+$('pv').onclick=function(){prev=!prev;this.textContent=prev?'Aperçu : revenir à la date réelle':'Aperçu : tout ouvrir';draw();sync()};
+$('mc').onclick=function(){$('md').hidden=true};
+$('md').onclick=function(e){if(e.target===this)this.hidden=true};
+addEventListener('keydown',function(e){if(e.key=='Escape')$('md').hidden=true});
+/* Code cadeau : à remplacer par le vrai code Steam */
+var rv=0,CODE='XXXXX-XXXXX-XXXXX',AL='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+function reveal(){
+  if(rv)return;rv=1;
+  var c=$('cc'),n=0;
+  function end(){$('cb').hidden=false;$('cx').hidden=false}
+  if(rm){c.textContent=CODE;end();return}
+  var t=setInterval(function(){
+    n++;var s='';
+    for(var i=0;i<CODE.length;i++){s+=(CODE[i]=='-'||i<n/2)?CODE[i]:AL[Math.floor(Math.random()*AL.length)]}
+    c.textContent=s;
+    if(n/2>=CODE.length){clearInterval(t);end()}
+  },70)
+}
+$('cb').onclick=function(){var b=this,m='Sélectionne le code pour le copier';try{navigator.clipboard.writeText(CODE).then(function(){b.textContent='Code copié'},function(){b.textContent=m})}catch(e){b.textContent=m}};
+/* Verrous du 25 décembre : lettre et cadeau */
+var NOEL=new Date(2026,11,25),lu=false;
+try{lu=localStorage.getItem('lu25')=='1'}catch(e){}
+function note(t,m){$('mt').textContent=t;$('mm').textContent=m;$('md').hidden=false;$('mc').focus()}
+function dateOk(){return prev||new Date()>=NOEL}
+function sync(){
+  var d=dateOk();
+  $('lb').textContent=!d?'🔒 À ouvrir le 25 décembre':($('lt').hidden?'Ouvrir ma lettre':'Refermer la lettre');
+  $('gf').classList.toggle('lock',!d||!lu);
+  $('gs').textContent=!d?'Il est déjà là, mais il attendra le 25 décembre.':!lu?'Lis d’abord ma lettre. Le cadeau vient après.':'Touche le paquet.'
+}
+/* Lettre et cadeau */
+$('lb').onclick=function(){if(!dateOk()){note('Pas encore, mon cœur','Cette lettre s’ouvrira le matin de Noël.');return}var l=$('lt');l.hidden=!l.hidden;if(!l.hidden){lu=true;if(!prev){try{localStorage.setItem('lu25','1')}catch(e){}}}sync()};
+$('gf').onclick=function(){if(!dateOk()){note('Pas encore, mon cœur','Ce cadeau t’attend jusqu’au 25 décembre.');return}if(!lu){note('Une chose avant','Lis d’abord ma lettre, juste au-dessus. Le cadeau vient après.');return}
+  $('cp').hidden=false;reveal();
+  var r=this.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(var i=0;i<50;i++)ps.push({x:cx,y:cy,vx:(Math.random()-.5)*8,vy:-3-Math.random()*7,s:12+Math.random()*16,l:70+Math.random()*50})
+};
+sync();
+</script>
+</body>
+</html>
